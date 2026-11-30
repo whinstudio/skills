@@ -1,13 +1,13 @@
 {
   "_generated": {
     "by": "scripts/sync-contract.sh",
-    "date": "2026-11-20"
+    "date": "2026-11-30"
   },
   "contractVersion": "2d061cbe14e6",
   "mcp": {
     "package": "@cmpose/mcp",
-    "version": "3.0.7",
-    "install": "claude mcp add cmpose -- npx -y @cmpose/mcp@3.0.7"
+    "version": "3.0.8",
+    "install": "claude mcp add cmpose -- npx -y @cmpose/mcp@3.0.8"
   },
   "limits": {
     "minSdkMin": 24,
