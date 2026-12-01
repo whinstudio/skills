@@ -37,8 +37,8 @@ Read the sections that are there and build the game on them:
 - **Leaderboards** (only if the section is there): submit the best score at game over and add one leaderboard
   button to the menu with `IMenuSideButtons.AddSideButton(MenuSide.Right, KitSprites.Podium,
   LeaderboardsKeys.Leaderboard, ...)`, opening `ShowLeaderboardAsync`. That button is the only change the menu gets
-  besides the economy's. Never add sign-in UI; the template's settings card already has the account row that signs the
-  player in.
+  besides the economy's. Never add sign-in UI: the template signs the player in, and with the save system its
+  settings card has the account row.
 - **Save system** (only if the section is there): keep saved values (like the best score) with `ISaveStore` and save
   on every change.
   - Reload a slot when `ISaveStore.Changed` fires (a sync from another device can replace it).
