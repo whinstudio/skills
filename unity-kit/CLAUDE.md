@@ -37,8 +37,16 @@ Read the sections that are there and build the game on them:
 - **Leaderboards** (only if the section is there): submit the best score at game over and add one leaderboard
   button to the menu with `IMenuSideButtons.AddSideButton(MenuSide.Right, KitSprites.Podium,
   LeaderboardsKeys.Leaderboard, ...)`, opening `ShowLeaderboardAsync`. That button is the only change the menu gets
-  besides the economy's.
-- **Save system** (only if the section is there): keep saved values, like the best score, with it.
+  besides the economy's. Never add sign-in UI: the template signs the player in, and with the save system its
+  settings card has the account row.
+- **Save system** (only if the section is there): keep saved values (like the best score) with `ISaveStore` and save
+  on every change.
+  - Reload a slot when `ISaveStore.Changed` fires (a sync from another device can replace it).
+  - Values that must stay on this device go in a slot whose name starts with `local-` (never synced).
+  - A value that may go down (lives, a chosen skin, a setting) needs an `ISlotMerger` registered in `RootInstaller`
+    next to `EconomyInstaller`, or a `local-` slot; otherwise the merge keeps the larger value.
+  - Load every slot that has an `ISlotMerger` at boot, so a merge never sees an unloaded slot.
+  - Deleting a synced slot (a "reset progress" button) is undone by the next sync from the cloud.
 - **Insights** (only if the section is there): do not add analytics events unless the plan asks for them; never
   log player data (names, emails, IDs, free text) in events or crash logs. `IInsights` is the only entry point.
 
