@@ -91,11 +91,12 @@ List each with what the owner must do. Unconfirmed means `NOT ASSESSED`.
 | Row | What the owner confirms |
 |---|---|
 | Xcode archive | Exported without `-cmposeSimulator`, opened `Unity-iPhone.xcworkspace` (`.xcodeproj` only when there is no Podfile), chose the team under Signing & Capabilities, archived and validated the archive |
-| Google Play Data safety | Form filled to match what the game collects (with insights: crash logs, diagnostics, app interactions, device ids; with ads and purchases, their SDKs' lists) |
-| App Store privacy answers | App Privacy answers filled; with ads, the App Tracking Transparency text and the IDFA explainer in AdMob |
+| Play Games Saved Games | Only when the game has leaderboards and the save system: Play Console › Play Games Services › Configuration › Saved Games turned on |
+| Google Play Data safety | Form filled to match what the game collects (with insights: crash logs, diagnostics, app interactions, device ids; with ads and purchases, their SDKs' lists; with Saved Games: App activity › Other actions (game progress) and Financial info › Purchase history, collected, not shared, App functionality, optional, encrypted in transit, deletable) |
+| App Store privacy answers | App Privacy answers filled; with ads, the App Tracking Transparency text and the IDFA explainer in AdMob; iCloud saves need no new App Privacy answer |
 | Consent message | With ads: the AdMob consent message (Privacy & messaging) published |
 | Account deletion | Only when the game has accounts or sign-in: the deletion path inside the app and the Play Console deletion URL |
-| Privacy policy | Published, linked in both stores and from inside the game |
+| Privacy policy | Published, linked in both stores and from inside the game. With Saved Games or iCloud saves, the policy says: "If you sign in with Google Play Games on Android, or use iCloud on iPhone and iPad, your game progress and in-game purchases are saved to that account so you can restore them." |
 | Age rating | Questionnaires answered in both consoles |
 | Store images and listing | App icon (not Unity's default), title, description, screenshots and the Play feature graphic; screenshots for the sizes App Store Connect asks for |
 | Store products | With purchases: products, the `premium` entitlement and the `shop` offering set up in RevenueCat and in both stores |

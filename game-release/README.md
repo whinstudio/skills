@@ -6,8 +6,9 @@
 The skill checks this template's real files with exact commands: the Android bundle built with
 `-cmposeAab`, signing with `keystore.properties`, version numbers, IL2CPP ARM64, leftover test ad
 and purchase ids, `PrivacyInfo.xcprivacy`, store images, size, and whether the newest `game-smoke`
-report is current and passing. Things only the owner can do (store consoles, a real device, legal
-text) are listed and stay `NOT ASSESSED` until you confirm them.
+report is current and passing. Things only the owner can do (store consoles, Saved Games and the cloud
+save privacy lines, a real device, legal text) are listed and stay `NOT ASSESSED` until you confirm
+them.
 
 Verdict, first match: `NOT READY`, `NOT ASSESSED`, `READY`.
 
