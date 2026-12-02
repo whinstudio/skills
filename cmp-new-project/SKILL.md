@@ -36,7 +36,7 @@ stale skill is visible — see *Maintenance*.
      `reference/contract.json` → `mcp.install`), then restart Claude Code (`/exit`, then `claude`)
      and ask again:
 
-         claude mcp add cmpose -- npx -y @cmpose/mcp@3.0.9
+         claude mcp add cmpose -- npx -y @cmpose/mcp@4.0.0
 
    - it needs Node.js 20+ and git: run `scripts/doctor.sh` and report `node20` and `git` (if it
      cannot run, just say so).
@@ -150,6 +150,8 @@ Get a single yes/no before generating.
     - one of `contract.json.messages` → map it to the field, re-ask, retry once;
     - `… already exists and is not empty` / `… is a file` → ask for another output directory or
       project name, retry once;
+    - `outputDir must not be inside a hidden folder of your home directory …` → ask for a normal
+      projects folder (such as `~/Projects`), retry once;
     - `Unknown featuresConfig key(s): …` → fix the key from `cmp_describe` and retry once;
     - a template download error (the first run downloads the pinned template into
       `~/.cache/cmpose`) → ask the user to check the connection, retry once;

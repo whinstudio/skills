@@ -33,7 +33,7 @@ There is no static contract copy: the rules are read from `game_describe` at run
    - the generator runs locally as an MCP server; add it once with this command, then restart Claude
      Code (`/exit`, then `claude`) and ask again:
 
-         claude mcp add cmpose -- npx -y @cmpose/mcp@3.0.9
+         claude mcp add cmpose -- npx -y @cmpose/mcp@4.0.0
 
    - it needs Node.js 20+ and git: run `scripts/doctor.sh` and report `node20` and `git` (if it
      cannot run, just say so).
@@ -132,6 +132,7 @@ when one was picked. Never `ids`, `companyName` or `templateRef` (unless asked).
 | `projectName …` / `appName …` / `packageName …` / `companyName … is derived from packageName's second segment …` | re-ask that field (the package for `companyName`) with the message, retry once |
 | `features entry "…" …` / `features allows at most …` | drop or rename that module (say so), retry once |
 | `outputDir must be an absolute path …` | expand `~` / resolve the path, retry once |
+| `outputDir must not be inside a hidden folder …` | ask for a normal projects folder (such as `~/Projects`), retry once |
 | `… already exists and is not empty` / `… is a file` | ask for another output directory or project name, retry once |
 | `Could not download the template …` (the first run downloads it) | ask the user to check the connection, retry once |
 | anything else (`Generation failed: …`) | show it and stop |
