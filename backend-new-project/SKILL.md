@@ -34,7 +34,7 @@ There is no static contract copy: the rules are read from `backend_describe` at 
    - the generator runs locally as an MCP server; add it once with this command, then restart Claude
      Code (`/exit`, then `claude`) and ask again:
 
-         claude mcp add cmpose -- npx -y @cmpose/mcp@3.0.9
+         claude mcp add cmpose -- npx -y @cmpose/mcp@4.0.0
 
    - it needs Node.js 20+ and git: run `scripts/doctor.sh` and report `node20` and `git` (if it
      cannot run, just say so).
@@ -110,6 +110,7 @@ Call `backend_generate` with `projectName`, `appName`, `packageName`, `outputDir
 |---|---|
 | `Invalid input:` + `- projectName: …` / `- appName: …` / `- packageName: …` | re-ask that field with the message, retry once |
 | `- outputDir: outputDir must be an absolute path` | expand `~` / resolve the path, retry once |
+| `- outputDir: outputDir must not be inside a hidden folder …` | ask for a normal projects folder (such as `~/Projects`), retry once |
 | `… already exists and is not empty` / `… is a file` | ask for another output directory or project name, retry once |
 | a template download error (the first run downloads the template) | ask the user to check the connection, retry once |
 | `The backend template is not released yet …` | say the installed MCP pins an unreleased template; stop |
